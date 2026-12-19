@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Chocolate Factory AI</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f1ed;
+        }
+
+        header {
+            background: #4b250f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 75%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 13px 25px;
+            background: #6b3512;
+            color: white;
+            border: none;
+            border-radius: 7px;
+        }
+
+        .machine-card {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .machine-name {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .machine-id {
+            color: #777;
+        }
+
+        .priority {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .CRITICAL {
+            background: #ffcccc;
+            color: #a00000;
+        }
+
+        .HIGH {
+            background: #ffe0b3;
+            color: #a35400;
+        }
+
+        .MEDIUM {
+            background: #fff2b3;
+            color: #806600;
+        }
+
+        .LOW {
+            background: #d5f5d5;
+            color: #207020;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail {
+            background: #f7f7f7;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .detail-title {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .maintenance {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .required {
+            background: #ffe0e0;
+            color: #a00000;
+        }
+
+        .not-required {
+            background: #ddf5dd;
+            color: #207020;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>🍫 Chocolate Factory</h1>
+
+    <p>
+        AI-Based Predictive Maintenance Dashboard
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- SEARCH BOX -->
+
+    <div class="search-box">
+
+        <form action="/search">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Search Machine ID or Machine Name..."
+                value="{{ search_query|default('') }}"
+            >
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <h2>
+        🔧 Maintenance Priority List
+    </h2>
+
+
+    <!-- MACHINE LIST -->
+
+    {% for machine in machines %}
+
+
+    <div class="machine-card">
+
+
+        <div class="top-row">
+
+            <div>
+
+                <div class="machine-name">
+
+                    {{ machine.machine_name }}
+
+                </div>
+
+                <div class="machine-id">
+
+                    Machine ID:
+                    {{ machine.machine_id }}
+
+                </div>
+
+            </div>
+
+
+            <div class="priority {{ machine.priority }}">
+
+                {{ machine.priority }}
+
+            </div>
+
+        </div>
+
+
+        <div class="details">
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Risk Level
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.risk }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Operation Criticality
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.criticality }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Availability
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.availability }}%
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Maintenance Hours Ago
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.maintenance_hours }}
+                    hours
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Priority Score
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.score }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Required Part
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.required_part }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="detail-title">
+                    Spare Part Available
+                </div>
+
+                <div class="detail-value">
+                    {{ machine.spare_available }}
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        {% if machine.prediction == "Maintenance Required" %}
+
+        <div class="maintenance required">
+
+            🔴 AI Prediction:
+            Maintenance Required
+
+        </div>
+
+        {% else %}
+
+        <div class="maintenance not-required">
+
+            🟢 AI Prediction:
+            No Maintenance Required
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    {% endfor %}
+
+
+</div>
+
+
+</body>
+
+</html>
